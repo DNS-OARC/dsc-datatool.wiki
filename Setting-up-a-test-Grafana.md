@@ -78,7 +78,7 @@ If you are `rsync`/`ssh`/`cp`-ing the files to the VM it is also recommended tha
 First we need a couple of dependencies.
 
 ```
-sudo apt-get install -y git libmodule-file-perl libxml-libxml-simple-perl libyaml-tiny-perl libcommon-sense-perl
+sudo apt-get install -y git libmodule-find-perl libxml-libxml-simple-perl libyaml-tiny-perl libcommon-sense-perl
 ```
 
 Then we clone the `dsc-datatool` repository.
