@@ -12,6 +12,7 @@ Install Docker and add yourself to the `docker` group to manage the instances, y
 sudo apt-get install -y docker.io
 sudo adduser $USER docker
 exit
+ssh $VM_IP
 ```
 
 # Graphite
