@@ -112,3 +112,27 @@ bash -x $HOME/dsc-datatool/contrib/test-site/load.sh
 You should now have data in your dashboard at `http://$VM_IP:3000/dashboard/db/dsc`.
 
 Enjoy!
+
+# Explaining the `dsc-datatool` in `load.sh`
+
+If we look in `load.sh` you can see:
+```
+... dsc-datatool \
+--dataset pcap_stats,transport_vs_qtype,rcode,qtype,edns_bufsiz \
+--output ";Carbon;prefix=dsc;host=localhost;port=2003" \
+--server oarc \
+--node oarc \
+--xml $file ...
+```
+
+`--dataset` will limit the data imported into Graphite to the ones that exist in the Grafana dashboard, you can add more dataset to import or remove the option completely to import everything. **NOTE** that importing everything will eat A LOT of disk since some of the dataset are not optimized for time-based storage _yet_. The [Transformers](https://github.com/DNS-OARC/dsc-datatool/tree/develop/lib/App/DSC/DataTool/Transformer) are coming to solve that.
+
+`--output` configures the Carbon output, the options are a bit self explaining, it will prefix the metric path with `dsc` (required for the contributed dashboard) and send it to the Carbon daemon at `localhost`:`2003`.
+
+`--server` this sets the server from where the data came from, to use the contributed dashboard this must be set to `oarc`.
+
+`--node` this sets the node from where the data came from, to use the contributed dashboard this must be set to `oarc`.
+
+`--xml` points to the DSC XML data file to import.
+
+See `perl -Idsc-datatool/lib dsc-datatool/bin/dsc-datatool -m` for more information.
