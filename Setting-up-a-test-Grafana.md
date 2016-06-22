@@ -2,7 +2,7 @@ This wiki describes how to set up a test Graphite/Grafana instance and feed DSC 
 
 ### **UPDATE 2016-06-22**
 
-Added change to [[Graphite configuration|Setting up a test Grafana#Configure Graphite]] so that retention works, if you already have this running you would need to recreate the Graphite instance and redo step [[Graphite|Setting up a test Grafana#Graphite]] and [[Configure Graphite|Setting up a test Grafana#Configure Graphite]].
+Added change to [[Graphite configuration|Setting up a test Grafana#configure-graphite]] so that retention works, if you already have this running you would need to recreate the Graphite instance and redo step [[Graphite|Setting up a test Grafana#graphite]] and [[Configure Graphite|Setting up a test Grafana#configure-graphite]].
 
 ```
 docker stop graphite
