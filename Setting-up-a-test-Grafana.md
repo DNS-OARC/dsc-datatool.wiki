@@ -9,6 +9,8 @@ docker stop graphite
 docker rm graphite
 ```
 
+The [[dashboard|Setting up a test Grafana#grafana-dashboard]] has been updated w.r.t. Graphite configuration, you can delete the old and import the new or reimport the new and overwrite the old.
+
 # Create a VM
 
 The test site runs in a Ubuntu 14.04 VM because it houses a few docker containers so go ahead and create a VM for this.
