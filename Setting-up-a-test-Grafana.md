@@ -1,5 +1,14 @@
 This wiki describes how to set up a test Graphite/Grafana instance and feed DSC XML data to it and was what I did to get [this test site](https://dev.dns-oarc.net/dsc-grafana/dashboard/db/dsc) up and running.
 
+### **UPDATE 2016-06-22**
+
+Added change to [[Graphite configuration|Setting up a test Grafana#Configure Graphite]] so that retention works, if you already have this running you would need to recreate the Graphite instance and redo step [[Graphite|Setting up a test Grafana#Graphite]] and [[Configure Graphite|Setting up a test Grafana#Configure Graphite]].
+
+```
+docker stop graphite
+docker rm graphite
+```
+
 # Create a VM
 
 The test site runs in a Ubuntu 14.04 VM because it houses a few docker containers so go ahead and create a VM for this.
@@ -28,7 +37,18 @@ docker run -d \
   -p 2023-2024:2023-2024 \
   -p 8125:8125/udp \
   -p 8126:8126 \
+  $HOME/graphite-conf:/opt/graphite/conf \
   hopsoft/graphite-statsd
+```
+
+# Configure Graphite
+
+Graphite's default configuration has the 6 first hours on a 10 second granularity and DSC default configuration is per minute. This will create problems with missing data points and Graphite's default retention does not work so we need to remove the first storage settings and this must be done before any data has been written.
+
+```
+docker stop graphite
+sudo sed -i -e 's%10s:6h,1min:6d,10min:1800d%1min:6d,10min:1800d%' $HOME/graphite-conf/storage-schemas.conf
+docker start graphite
 ```
 
 # Grafana
