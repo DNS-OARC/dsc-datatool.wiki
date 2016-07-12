@@ -2,7 +2,7 @@ This wiki describes how to set up a test Graphite/Grafana instance and feed DSC 
 
 If you installed it before any of the following updates you should update the cloned repository.
 
-```
+```sh
 cd $HOME/dsc-datatool
 git pull
 ```
@@ -15,7 +15,7 @@ Updates to the `load.sh` script, now has [[environment variables|Setting-up-a-te
 
 Added change to [[Graphite configuration|Setting up a test Grafana#configure-graphite]] so that retention works, if you already have this running you would need to recreate the Graphite instance and redo step [[Graphite|Setting up a test Grafana#graphite]] and [[Configure Graphite|Setting up a test Grafana#configure-graphite]].
 
-```
+```sh
 docker stop graphite
 docker rm graphite
 ```
@@ -30,7 +30,7 @@ The test site runs in a Ubuntu 14.04 VM because it houses a few docker container
 
 Install Docker and add yourself to the `docker` group to manage the instances, you need to logout and login again to get the group.
 
-```
+```sh
 sudo apt-get install -y docker.io
 sudo adduser $USER docker
 exit
@@ -41,7 +41,7 @@ ssh $VM_IP
 
 Create a docker container for Graphite, this uses the container from [hopsoft](https://hub.docker.com/r/hopsoft/graphite-statsd/) but other Graphite docker containers could be used as long as they expose the Carbon port 2003.
 
-```
+```sh
 docker run -d \
   --name graphite \
   --restart=always \
@@ -58,7 +58,7 @@ docker run -d \
 
 Graphite's default configuration has the 6 first hours on a 10 second granularity and DSC default configuration is per minute. This will create problems with missing data points and Graphite's default retention does not work so we need to remove the first storage settings and this must be done before any data has been written.
 
-```
+```sh
 docker stop graphite
 sudo sed -i -e 's%10s:6h,1min:6d,10min:1800d%1min:6d,10min:1800d%' $HOME/graphite-conf/storage-schemas.conf
 docker start graphite
@@ -68,7 +68,7 @@ docker start graphite
 
 This uses the official [Grafana docker container](https://hub.docker.com/r/grafana/grafana/), like with Graphite others containers could be used.
 
-```
+```sh
 docker run -d \
   --name grafana \
   --restart=always \
@@ -110,13 +110,13 @@ If you are `rsync`/`ssh`/`cp`-ing the files to the VM it is also recommended tha
 
 First we need a couple of dependencies.
 
-```
+```sh
 sudo apt-get install -y git libmodule-find-perl libxml-libxml-simple-perl libyaml-tiny-perl libcommon-sense-perl
 ```
 
 Then we clone the `dsc-datatool` repository.
 
-```
+```sh
 git clone https://github.com/DNS-OARC/dsc-datatool.git
 ```
 
@@ -126,7 +126,7 @@ If you are using the contributed script `load.sh` (below) you can fetch IANA DNS
 
 For it to work the Labler needs a YAML file with the label names and you can run the following contributed script in order to download them from IANA:
 
-```
+```sh
 $HOME/dsc-datatool/contrib/iana-dns-parameters/fetch-yaml-for-labler.pl > $HOME/labler.yaml
 ```
 
@@ -143,13 +143,13 @@ There is a couple of environment variables you can use to tweak `load.sh`:
 
 ## Cron It
 
-```
+```sh
 crontab -e
 ```
 
 Add the following cron job.
 
-```
+```sh
 * * * * * DSC_SERVER="" DSC_NODE="" DSC_LOAD_NODELETE="" $HOME/dsc-datatool/contrib/test-site/load.sh
 ```
 
@@ -157,7 +157,7 @@ Add the following cron job.
 
 Or you can run the script yourself, this will show you what it does.
 
-```
+```sh
 DSC_SERVER="" DSC_NODE="" DSC_LOAD_NODELETE="" bash -x $HOME/dsc-datatool/contrib/test-site/load.sh
 ```
 
@@ -170,7 +170,7 @@ Enjoy!
 # Explaining the `dsc-datatool` in `load.sh`
 
 If we look in `load.sh` you can see:
-```
+```sh
 ... dsc-datatool \
 --dataset pcap_stats,transport_vs_qtype,rcode,qtype,edns_bufsiz \
 --output ";Carbon;prefix=dsc;host=localhost;port=2003" \
