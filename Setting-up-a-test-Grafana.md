@@ -1,5 +1,12 @@
 This wiki describes how to set up a test Graphite/Grafana instance and feed DSC XML data to it and was what I did to get [this test site](https://dev.dns-oarc.net/dsc-grafana/dashboard/db/dsc) up and running.
 
+If you installed it before any of the following updates you should update the cloned repository.
+
+```
+cd $HOME/dsc-datatool
+git pull
+```
+
 ### **UPDATE 2016-07-12**
 
 Updates to the `load.sh` script, now has [[environment variables|Setting-up-a-test-Grafana#options]] that can be used. Using the transformer [[Labler|Setting up a test Grafana#fetch-labler-yaml-optional]].
