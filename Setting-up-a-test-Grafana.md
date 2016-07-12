@@ -109,9 +109,28 @@ Then we clone the `dsc-datatool` repository.
 git clone https://github.com/DNS-OARC/dsc-datatool.git
 ```
 
+# Fetch Labler YAML (optional)
+
+If you are using the contributed script `load.sh` (below) you can fetch IANA DNS parameters to use the Labler transformer and rewrite RCODE and QTYPE numbers into their names.
+
+For it to work the Labler needs a YAML file with the label names and you can run the following contributed script in order to download them from IANA:
+
+```
+$HOME/dsc-datatool/contrib/iana-dns-parameters/fetch-yaml-for-labler.pl > $HOME/labler.yaml
+```
+
 # Cron Job || Manually Import
 
 You can now use the contributed script `load.sh` in a cron job to import the data every minute.
+
+## Options
+
+There is a couple of environment variables you can use to tweak `load.sh`:
+- `$DSC_SERVER`: Set the server name to use in `--server`. (default "test-server")
+- `$DSC_NODE`: Set the node name to use in `--node`. (default "test-node")
+- `$DSC_LOAD_NODELETE`: If set, do not delete old imported files. (default not set == delete old files)
+
+## Cron It
 
 ```
 crontab -e
@@ -120,13 +139,15 @@ crontab -e
 Add the following cron job.
 
 ```
-* * * * * $HOME/dsc-datatool/contrib/test-site/load.sh
+* * * * * DSC_SERVER="" DSC_NODE="" DSC_LOAD_NODELETE="" $HOME/dsc-datatool/contrib/test-site/load.sh
 ```
+
+## Or Run It
 
 Or you can run the script yourself, this will show you what it does.
 
 ```
-bash -x $HOME/dsc-datatool/contrib/test-site/load.sh
+DSC_SERVER="" DSC_NODE="" DSC_LOAD_NODELETE="" bash -x $HOME/dsc-datatool/contrib/test-site/load.sh
 ```
 
 # View the Dashboard
@@ -142,8 +163,9 @@ If we look in `load.sh` you can see:
 ... dsc-datatool \
 --dataset pcap_stats,transport_vs_qtype,rcode,qtype,edns_bufsiz \
 --output ";Carbon;prefix=dsc;host=localhost;port=2003" \
---server oarc \
---node oarc \
+--transform ";Labler;*;yaml=$HOME/labler.yaml" \
+--server "$DSC_SERVER" \
+--node "$DSC_NODE" \
 --xml $file ...
 ```
 
@@ -151,9 +173,11 @@ If we look in `load.sh` you can see:
 
 `--output` configures the Carbon output, the options are a bit self explaining, it will prefix the metric path with `dsc` (required for the contributed dashboard) and send it to the Carbon daemon at `localhost`:`2003`.
 
-`--server` this sets the server from where the data came from, to use the contributed dashboard this must be set to `oarc`.
+`--transform` configures the Labler tranformer to load the IANA DNS parameters YAML, if you fetch the information prior of running then RCODEs and QTYPEs will be shown in names rather then numbers.
 
-`--node` this sets the node from where the data came from, to use the contributed dashboard this must be set to `oarc`.
+`--server` this sets the server from where the data came from.
+
+`--node` this sets the node from where the data came from.
 
 `--xml` points to the DSC XML data file to import.
 
