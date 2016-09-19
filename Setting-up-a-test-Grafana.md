@@ -7,6 +7,10 @@ cd $HOME/dsc-datatool
 git pull
 ```
 
+### **UPDATE 2016-09-19**
+
+Add missing `-v` for running Graphite (reported by Felipe at NIC.BR).
+
 ### **UPDATE 2016-07-12**
 
 Updates to the `load.sh` script, now has [[environment variables|Setting-up-a-test-Grafana#options]] that can be used. Using the transformer [[Labler|Setting up a test Grafana#fetch-labler-yaml-optional]].
@@ -50,7 +54,7 @@ docker run -d \
   -p 2023-2024:2023-2024 \
   -p 8125:8125/udp \
   -p 8126:8126 \
-  $HOME/graphite-conf:/opt/graphite/conf \
+  -v $HOME/graphite-conf:/opt/graphite/conf \
   hopsoft/graphite-statsd
 ```
 
