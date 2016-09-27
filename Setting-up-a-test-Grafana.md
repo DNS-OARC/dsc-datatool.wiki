@@ -62,4 +62,38 @@ sudo service grafana-server stop
 sudo service grafana-server start
 ```
 
+# InfluxDB
 
+We now need to setup the database used in InfluxDB:
+
+```
+influx -execute "create database dsc"
+```
+
+# Grafana Data Source
+
+Log in to Grafana at `http://$IP:3000/`, the default administrator and password is `admin/admin`.
+
+Now create a Data Source with the following settings:
+- Name: influxdb
+- Default: yes
+- Type: InfluxDB
+- Url: http://localhost:8086
+- Access: proxy
+- Basic Auth: no
+- With Credentials: no
+- Database: dsc
+- User:
+- Password:
+- Default group by time: >60s
+
+`Save & Test` and check that it is working.
+
+# Grafana Dashboard
+
+As a starting dashboard you can use the one that is in the `contrib/test-site`, to import it into Grafana do the following:
+- Download the dashboard JSON file [here](https://github.com/DNS-OARC/dsc-datatool/raw/develop/contrib/test-site/dsc-grafana-dashboard.json)
+- Press `Home` at the top left next to the Grafana logo
+- In the dialog that opens, press `Import` button at the bottom
+- Browse and select the JSON file you downloaded
+- Press the save icon top left or press CTRL+S so actually save the dashboard (may not be needed with latest version of Grafana)
