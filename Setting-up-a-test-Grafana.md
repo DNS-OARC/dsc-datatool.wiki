@@ -130,9 +130,12 @@ Following environment variables are used in the shell code below:
 - `$XML`: Used as the input XML file (`--xml`)
 
 ```sh
-perl -I$HOME/dsc-datatool/lib $HOME/dsc-datatool/bin/dsc-datatool \
-  --server $SERVER \
-  --node $NODE \
+SERVER="your-server-change-it" \
+NODE="your-node-change-it" \
+XML="your-xml-file-change-it" \
+perl -I"$HOME/dsc-datatool/lib" "$HOME/dsc-datatool/bin/dsc-datatool" \
+  --server "$SERVER" \
+  --node "$NODE" \
   --output ";InfluxDB;file=influx.txt;dml=1;database=dsc" \
   --transform ";Labler;*;yaml=$HOME/labler.yaml" \
   --transform ";ReRanger;rcode_vs_replylen;range=/64;pad_to=5" \
@@ -142,7 +145,7 @@ perl -I$HOME/dsc-datatool/lib $HOME/dsc-datatool/bin/dsc-datatool \
   --transform ";ReRanger;priming_responses;key=low;range=/128;pad_to=4" \
   --transform ";NetRemap;client_subnet,client_subnet2,client_addr_vs_rcode,ipv6_rsn_abusers;net=8" \
   --generator client_subnet_country,client_subnet_authority \
-  --xml $XML &&
+  --xml "$XML" &&
 influx -import -path=influx.txt
 ```
 
