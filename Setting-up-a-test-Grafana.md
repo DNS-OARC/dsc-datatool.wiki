@@ -104,11 +104,15 @@ The instructions below will need access to the XML data from DSC, it is up to yo
 
 # dsc-datatool
 
-Time to clone to `dsc-datatool`:
+Time to install a bit of dependencies and clone to `dsc-datatool`:
 
 ```sh
+sudo apt-get install -y git libmodule-find-perl libxml-libxml-simple-perl libyaml-tiny-perl libcommon-sense-perl libnetaddr-ip-perl cpanminus
+sudo cpanm --notest IP::Authority IP::Country::Fast
 git clone https://github.com/DNS-OARC/dsc-datatool.git
 ```
+
+**NOTE**: The use of `cpanm` is not preferred and will be solved in the future.
 
 # Fetch Labler YAML (optional)
 
