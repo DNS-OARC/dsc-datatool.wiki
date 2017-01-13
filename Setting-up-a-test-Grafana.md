@@ -134,9 +134,9 @@ Following environment variables are used in the shell code below:
 - `$XML`: Used as the input XML file (`--xml`)
 
 ```sh
-SERVER="your-server-change-it" \
-NODE="your-node-change-it" \
-XML="your-xml-file-change-it" \
+SERVER="your-server-change-it"
+NODE="your-node-change-it"
+XML="your-xml-file-change-it"
 perl -I"$HOME/dsc-datatool/lib" "$HOME/dsc-datatool/bin/dsc-datatool" \
   --server "$SERVER" \
   --node "$NODE" \
