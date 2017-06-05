@@ -7,6 +7,10 @@ cd $HOME/dsc-datatool
 git pull
 ```
 
+### **UPDATE 2017-06-05**
+
+Added notice about dashboard being for InfluxDB and may not work for Graphite.
+
 ### **UPDATE 2016-09-19**
 
 Add missing `-v` for running Graphite (reported by Felipe at NIC.BR).
@@ -97,8 +101,10 @@ Now create a Data Source with the following settings:
 
 # Grafana Dashboard
 
+**The dashboard example is made for InfluxDB and may not work for Graphite**
+
 As a starting dashboard you can use the one that is in the `contrib/test-site`, to import it into Grafana do the following:
-- Download the dashboard JSON file [here](https://github.com/DNS-OARC/dsc-datatool/raw/develop/contrib/test-site/dsc-grafana-dashboard.json)
+- Download the dashboard JSON file [here](https://github.com/DNS-OARC/dsc-datatool/tree/develop/contrib/test-site)
 - Press `Home` at the top left next to the Grafana logo
 - In the dialog that opens, press `Import` button at the bottom
 - Browse and select the JSON file you downloaded
