@@ -91,11 +91,11 @@ Now create a Data Source with the following settings:
 
 # Grafana Dashboard
 
-As a starting dashboard you can use the one that is in the `contrib/test-site`, to import it into Grafana do the following:
-- Download the dashboard JSON file [here](https://github.com/DNS-OARC/dsc-datatool/raw/develop/contrib/test-site/dsc-grafana-dashboard.json)
+As a starting dashboard you can use any or all that is in the `contrib/test-site`, to import it into Grafana do the following:
+- Download the dashboard JSON files [here](https://github.com/DNS-OARC/dsc-datatool/tree/develop/contrib/test-site)
 - Press `Home` at the top left next to the Grafana logo
 - In the dialog that opens, press `Import` button at the bottom
-- Browse and select the JSON file you downloaded
+- Browse and select the JSON files you downloaded
 - Press the save icon top left or press CTRL+S so actually save the dashboard (may not be needed with latest version of Grafana)
 
 # DSC XML data
