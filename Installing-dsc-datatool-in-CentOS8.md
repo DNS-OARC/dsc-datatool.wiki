@@ -13,7 +13,8 @@ Found that not all dependencies comes with the packages (perhaps there are, but 
 `sudo cpanm --notest IP::Authority IP::Country::Fast common::sense YAML::Tiny XML::LibXML::Simple`
 
 Now create the package and install them (the -I option didn't work for me, so I installed the App:DSC modules):
-```perl Makefile.PL
+```
+perl Makefile.PL
 make
 sudo make install
 ```
