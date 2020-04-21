@@ -1,3 +1,7 @@
+**This wiki is obsolete, please see [[Setting up a test Grafana|Setting up a test Grafana]]**
+
+***
+
 This wiki describes how to set up a test Graphite/Grafana instance and feed DSC XML data to it and was what I did to get [this test site](https://dev.dns-oarc.net/dsc-grafana/dashboard/db/dsc) up and running.
 
 If you installed it before any of the following updates you should update the cloned repository.
