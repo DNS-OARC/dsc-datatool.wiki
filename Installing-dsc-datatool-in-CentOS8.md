@@ -1,4 +1,6 @@
-**This wiki is due for an update with instructions for the new Python based dsc-datatool, stay tuned!**
+**This wiki is out-of-date**
+
+dsc-datatool packages for EPEL8 exists now, see https://copr.fedorainfracloud.org/coprs/g/dnsoarc/dsc/.
 
 ***
 
