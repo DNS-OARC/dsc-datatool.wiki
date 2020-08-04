@@ -1,7 +1,3 @@
-**This wiki is due for an update with instructions for the new Python based dsc-datatool, stay tuned!**
-
-***
-
 This wiki describes how to set up Grafana and InfluxDB, feed DSC XML data to it and get your own site like [this test site](https://dev.dns-oarc.net/dsc-grafana2/dashboard/db/dsc) up and running.
 
 # InfluxDB's Downsampling and Data Retention
@@ -30,7 +26,7 @@ wget -O - https://pkg.dns-oarc.net/dns-oarc.distribution.key.gpg | sudo apt-key 
 echo "deb http://pkg.dns-oarc.net/debian `lsb_release -c -s` main" | sudo tee /etc/apt/sources.list.d/dns-oarc.list
 ```
 
-Now we can install all software:
+Now we can install all software needed:
 
 ```sh
 sudo apt-get update
