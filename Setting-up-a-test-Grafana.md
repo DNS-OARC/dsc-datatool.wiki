@@ -4,56 +4,45 @@
 
 This wiki describes how to set up Grafana and InfluxDB, feed DSC XML data to it and get your own site like [this test site](https://dev.dns-oarc.net/dsc-grafana2/dashboard/db/dsc) up and running.
 
-If you installed it before any of the following updates you should update the cloned repository.
-
-```sh
-cd $HOME/dsc-datatool
-git pull
-```
-
-# InfluxDB, Downsampling and Data Retention
+# InfluxDB's Downsampling and Data Retention
 
 This subject will not be covered here, please refer to InfluxDB documentation in order to set it up in the way you want it.
 
 # Installation
 
-For the instructions of this wiki the base Linux distributions used will be Debian Jessie, other distributions should work also as long as all dependencies are installed.
+For the instructions of this wiki the base Linux distributions used will be Debian 10, other distributions will work also see:
+- dsc-datatool: https://dev.dns-oarc.net/packages/
+- InfluxDB: https://docs.influxdata.com/influxdb/latest/introduction/install/
+- Grafana: https://grafana.com/docs/grafana/latest/installation/
 
-When you have a Debian Jessie up and running do the following to setup all repositories needed:
+When you have a Debian up and running do the following to setup all repositories needed:
 
 ```sh
-sudo apt-get install -y apt-transport-https
+sudo apt-get install -y wget gnupg apt-transport-https
 
 wget -O - https://repos.influxdata.com/influxdb.key | sudo apt-key add -
-echo "deb https://repos.influxdata.com/debian jessie stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+echo "deb https://repos.influxdata.com/debian `lsb_release -c -s` stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
 
-wget -O - https://packagecloud.io/gpg.key | sudo apt-key add -
-echo "deb https://packagecloud.io/grafana/stable/debian/ jessie main" | sudo tee /etc/apt/sources.list.d/grafana.list
+wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
+echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
 
-wget -O - https://jelu.github.io/package.gpg | sudo apt-key add -
-echo "deb http://jelu.github.io/zonemaster/debian jessie main" | sudo tee /etc/apt/sources.list.d/jelu.github.io.zonemaster.list
+wget -O - https://pkg.dns-oarc.net/dns-oarc.distribution.key.gpg | sudo apt-key add -
+echo "deb http://pkg.dns-oarc.net/debian `lsb_release -c -s` main" | sudo tee /etc/apt/sources.list.d/dns-oarc.list
 ```
 
-Now we can update API and install both InfluxDB and Grafana:
+Now we can install all software:
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y influxdb grafana
+sudo apt-get install -y influxdb grafana dsc-datatool
 ```
 
 For some reason InfluxDB does not automatically start on installation and Grafana is disabled, so we fix that to make sure it automatically starts on next boot:
 
 ```sh
-sudo service influxdb start
 sudo systemctl daemon-reload
 sudo systemctl enable grafana-server
-sudo systemctl start grafana-server
-```
-
-Dependencies for `dsc-datatool` needs to be installed also:
-
-```sh
-sudo apt-get install -y libcommon-sense-perl libyaml-tiny-perl libxml-libxml-simple-perl libmodule-find-perl libnetaddr-ip-perl libip-country-perl
+sudo systemctl start influxdb grafana-server
 ```
 
 # Grafana Pie Chart Panel
@@ -62,8 +51,7 @@ The DSC graphs uses an additional panel that is not included in the standard ins
 
 ```sh
 sudo grafana-cli plugins install grafana-piechart-panel
-sudo service grafana-server stop
-sudo service grafana-server start
+sudo systemctl restart grafana-server
 ```
 
 # InfluxDB
@@ -78,18 +66,10 @@ influx -execute "create database dsc"
 
 Log in to Grafana at `http://$IP:3000/`, the default administrator and password is `admin/admin`.
 
-Now create a Data Source with the following settings:
-- Name: influxdb
-- Default: yes
-- Type: InfluxDB
-- Url: http://localhost:8086
-- Access: proxy
-- Basic Auth: no
-- With Credentials: no
-- Database: dsc
-- User:
-- Password:
-- Default group by time: >60s
+Now create a InfluxDB Data Source keeping all default setting except these:
+- URL: `http://localhost:8086`
+- Database: `dsc`
+- Min time interval: `>60s`
 
 `Save & Test` and check that it is working.
 
