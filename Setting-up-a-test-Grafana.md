@@ -77,26 +77,13 @@ Now create a InfluxDB Data Source keeping all default setting except these:
 
 As a starting dashboard you can use any or all that is in the `contrib/test-site`, to import it into Grafana do the following:
 - Download the dashboard JSON files [here](https://github.com/DNS-OARC/dsc-datatool/tree/develop/contrib/test-site)
-- Press `Home` at the top left next to the Grafana logo
-- In the dialog that opens, press `Import` button at the bottom
-- Browse and select the JSON files you downloaded
-- Press the save icon top left or press CTRL+S so actually save the dashboard (may not be needed with latest version of Grafana)
+- Press `+` on the left panel and select `Import`
+- Use `Upload JSON file` to add the JSON file(s) and import it
+- Repeat from step 2 until all JSON files have been uploaded
 
 # DSC XML data
 
 The instructions below will need access to the XML data from DSC, it is up to you how to make that available.
-
-# dsc-datatool
-
-Time to install a bit of dependencies and clone to `dsc-datatool`:
-
-```sh
-sudo apt-get install -y git libmodule-find-perl libxml-libxml-simple-perl libyaml-tiny-perl libcommon-sense-perl libnetaddr-ip-perl cpanminus
-sudo cpanm --notest IP::Authority IP::Country::Fast
-git clone https://github.com/DNS-OARC/dsc-datatool.git
-```
-
-**NOTE**: The use of `cpanm` is not preferred and will be solved in the future.
 
 # Fetch Labler YAML (optional)
 
@@ -105,7 +92,20 @@ The IANA DNS parameters can be used with the Labler transformer to rewrite RCODE
 For it to work the Labler needs a YAML file with the label names and you can run the following contributed script in order to download them from IANA:
 
 ```sh
-$HOME/dsc-datatool/contrib/iana-dns-parameters/fetch-yaml-for-labler.pl > $HOME/labler.yaml
+wget https://github.com/DNS-OARC/dsc-datatool/raw/develop/contrib/iana-dns-params-toyaml.py
+python3 iana-dns-params-toyaml.py > $HOME/labler.yaml
+```
+
+# MaxMind Database Setup
+
+To use the `client_subnet_country` generator it will need the databases from MaxMind. These databases are no longer distributed because of privacy regulations but are still available for free, see https://dev.maxmind.com/geoip/geoip2/geolite2/.
+
+Once you have your access and `geoip.cfg` use `geoipupdate` to fetch the databases, see https://github.com/maxmind/geoipupdate .
+
+```sh
+wget https://launchpad.net/~maxmind/+archive/ubuntu/ppa/+files/geoipupdate_4.3.0-0+maxmind1~xenial_amd64.deb
+sudo dpkg -i geoipupdate_4.3.0-0+maxmind1~xenial_amd64.deb
+sudo geoipupdate -f geoip.cfg
 ```
 
 # Import!
@@ -115,13 +115,10 @@ We can now run `dsc-datatool` and import some DATA!
 Following environment variables are used in the shell code below:
 - `$SERVER`: Used to set the server name (`--server`)
 - `$NODE`: Used to set the node name (`--node`)
-- `$XML`: Used as the input XML file (`--xml`)
+- `$XML`: Used as the input XML file/directory (`--xml`)
 
 ```sh
-SERVER="your-server-change-it"
-NODE="your-node-change-it"
-XML="your-xml-file-change-it"
-perl -I"$HOME/dsc-datatool/lib" "$HOME/dsc-datatool/bin/dsc-datatool" \
+dsc-datatool \
   --server "$SERVER" \
   --node "$NODE" \
   --output ";InfluxDB;file=influx.txt;dml=1;database=dsc" \
@@ -132,7 +129,8 @@ perl -I"$HOME/dsc-datatool/lib" "$HOME/dsc-datatool/bin/dsc-datatool" \
   --transform ";ReRanger;edns_bufsiz,priming_queries;key=low;range=/512;pad_to=5;allow_invalid_keys=1" \
   --transform ";ReRanger;priming_responses;key=low;range=/128;pad_to=4" \
   --transform ";NetRemap;client_subnet,client_subnet2,client_addr_vs_rcode,ipv6_rsn_abusers;net=8" \
-  --generator client_subnet_country,client_subnet_authority \
+  --generator client_subnet_country \
+  --generator ";client_subnet_authority;fetch=yes" \
   --xml "$XML" &&
 influx -import -path=influx.txt
 ```
