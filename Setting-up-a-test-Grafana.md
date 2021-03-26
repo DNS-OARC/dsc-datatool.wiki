@@ -1,5 +1,11 @@
 This wiki describes how to set up Grafana and InfluxDB, feed DSC XML data to it and get your own site like [this test site](https://dev.dns-oarc.net/dsc-grafana2/dashboard/db/dsc) up and running.
 
+## Please Note!
+
+The setup and graphs describe in this Wiki are meant as a example of what can be done. It's important to understand and learn how DSC's datasets work, how they are exported to InfluxDB and how graphs in Grafana works.
+
+Grafana is an amazing tool, and you will greatly benefit in customizing your own graphs for your own purpose and needs.
+
 # InfluxDB's Downsampling and Data Retention
 
 This subject will not be covered here, please refer to InfluxDB documentation in order to set it up in the way you want it.
