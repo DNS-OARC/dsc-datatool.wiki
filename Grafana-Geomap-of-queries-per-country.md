@@ -43,3 +43,5 @@ You can now create a new panel and select the Geomap visualization:
   - Change Lookup field to `clientcountry`
   - Change Marker color to `mean`
   - Change Marker size to `mean`
+
+Save & Done, enjoy! :smile: 
