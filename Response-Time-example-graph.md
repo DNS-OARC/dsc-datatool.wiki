@@ -12,7 +12,7 @@ Ran on a PCAP with some captured traffic, converted all XMLs to Influx using dsc
 
 https://github.com/DNS-OARC/dsc-datatool/wiki/Setting-up-a-test-Grafana
 
-Imported it into influx and made these graphs.
+Imported it into influx and made this graphs:
 
 ```
 {
