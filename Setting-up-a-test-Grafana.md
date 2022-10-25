@@ -1,4 +1,6 @@
-This wiki describes how to set up Grafana and InfluxDB, feed DSC XML data to it and get your own site up and running. __Previous test site is being reworked!__
+# **Oct 2022: Rewrite in progress**
+
+Note: instructions doesn't work for InfluxDB v2.x, links are wrong etc. Rewrite in progress.
 
 ## Please Note!
 
