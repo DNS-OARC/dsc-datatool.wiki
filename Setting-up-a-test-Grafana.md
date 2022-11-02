@@ -20,8 +20,6 @@ The setup and graphs describe in this Wiki are meant as a example of what can be
 
 This subject will not be covered here, please refer to [InfluxDB documentation](https://docs.influxdata.com/influxdb) in order to set it up in the way you want it.
 
-**If you DON'T set one - InfluxDB will store data forever!**
-
 ***
 
 # Installation
