@@ -16,9 +16,9 @@ The setup and graphs describe in this Wiki are meant as a example of what can be
 
 **Grafana is an amazing tool, and you will greatly benefit in customizing your own graphs for your own purpose and needs.**
 
-## InfluxDB's Retention Policy
+## InfluxDB's Retention/Downsampling
 
-This subject will not be covered here, please refer to InfluxDB documentation in order to set it up in the way you want it.
+This subject will not be covered here, please refer to [InfluxDB documentation](https://docs.influxdata.com/influxdb) in order to set it up in the way you want it.
 
 **If you DON'T set one - InfluxDB will store data forever!**
 
