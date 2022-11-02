@@ -1,10 +1,7 @@
-# Oct 2022: Rewrite in progress
+# Oct 2022: Update in progress
 
-- installation instructions DONE
-- InfluxDB setup DONE
-- Grafana setup DONE
-- Grafana Data Source DONE
-- ... rest ongoing
+- all instructions on this page is DONE
+- new set of example dashboards in the works!
 
 ***
 
