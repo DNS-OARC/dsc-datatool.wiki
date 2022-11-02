@@ -1,34 +1,47 @@
-# **Oct 2022: Rewrite in progress**
+# Oct 2022: Rewrite in progress
 
-Note: instructions doesn't work for InfluxDB v2.x, links are wrong etc. Rewrite in progress.
+- installation instructions DONE
+- InfluxDB setup DONE
+- ... rest ongoing
 
-## Please Note!
+***
+
+# please README !
+
+## This is meant as a learning example
 
 The setup and graphs describe in this Wiki are meant as a example of what can be done. It's important to understand and learn how DSC's datasets work, how they are exported to InfluxDB and how graphs in Grafana works.
 
-Grafana is an amazing tool, and you will greatly benefit in customizing your own graphs for your own purpose and needs.
+**Grafana is an amazing tool, and you will greatly benefit in customizing your own graphs for your own purpose and needs.**
 
-# InfluxDB's Downsampling and Data Retention
+## InfluxDB's Retention Policy
 
 This subject will not be covered here, please refer to InfluxDB documentation in order to set it up in the way you want it.
 
+**If you DON'T set one - InfluxDB will store data forever!**
+
+***
+
 # Installation
 
-For the instructions of this wiki the base Linux distributions used will be Debian 10, other distributions will work also see:
+For these examples Debian 11.5, InfluxDB 2.5.0, Grafana 9.2.3 and dsc-datatool 1.2.0 was used.
+
+See each software's documentation for other distributions:
 - dsc-datatool: https://dev.dns-oarc.net/packages/
-- InfluxDB: https://docs.influxdata.com/influxdb/latest/introduction/install/
-- Grafana: https://grafana.com/docs/grafana/latest/installation/
+- InfluxDB: https://docs.influxdata.com/influxdb/latest/install/
+- Grafana: https://grafana.com/docs/grafana/latest/
 
 When you have a Debian up and running do the following to setup all repositories needed:
 
 ```sh
-sudo apt-get install -y wget gnupg apt-transport-https
+sudo apt install wget gnupg apt-transport-https
 
-wget -O - https://repos.influxdata.com/influxdb.key | sudo apt-key add -
-echo "deb https://repos.influxdata.com/debian `lsb_release -c -s` stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+wget -q https://repos.influxdata.com/influxdb.key
+echo '23a1c8836f0afc5ed24e0486339d7cc8f6790b83886c4c96995b88a061c5bb5d influxdb.key' | sha256sum -c && cat influxdb.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/influxdb.gpg > /dev/null
+echo 'deb [signed-by=/etc/apt/trusted.gpg.d/influxdb.gpg] https://repos.influxdata.com/debian stable main' | sudo tee /etc/apt/sources.list.d/influxdata.list
 
-wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
-echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
+sudo wget -q -O /usr/share/keyrings/grafana.key https://packages.grafana.com/gpg.key
+echo "deb [signed-by=/usr/share/keyrings/grafana.key] https://packages.grafana.com/oss/deb stable main" | sudo tee -a /etc/apt/sources.list.d/grafana.list
 
 wget -O - https://pkg.dns-oarc.net/dns-oarc.distribution.key.gpg | sudo apt-key add -
 echo "deb http://pkg.dns-oarc.net/debian `lsb_release -c -s` main" | sudo tee /etc/apt/sources.list.d/dns-oarc.list
@@ -37,8 +50,8 @@ echo "deb http://pkg.dns-oarc.net/debian `lsb_release -c -s` main" | sudo tee /e
 Now we can install all software needed:
 
 ```sh
-sudo apt-get update
-sudo apt-get install -y influxdb grafana dsc-datatool
+sudo apt update
+sudo apt install influxdb2 grafana dsc-datatool
 ```
 
 For some reason InfluxDB does not automatically start on installation and Grafana is disabled, so we fix that to make sure it automatically starts on next boot:
@@ -49,21 +62,46 @@ sudo systemctl enable grafana-server
 sudo systemctl start influxdb grafana-server
 ```
 
-# Grafana Pie Chart Panel
+# Grafana setup
 
-The DSC graphs uses an additional panel that is not included in the standard installation so we need to install it:
+Once Grafana has started up it's good if you log-in and change the default admin/admin password. Grafana will default listen to `http://$IP:3000/`.
+
+## Proxy setup
+
+If you want to run Grafana behind a proxy you need to configure the public URL:
 
 ```sh
-sudo grafana-cli plugins install grafana-piechart-panel
-sudo systemctl restart grafana-server
+sudo vi /etc/grafana/grafana.ini 
 ```
 
-# InfluxDB
+Find and change the following parameters to match your environment:
+```
+root_url = %(protocol)s://%(domain)s:%(http_port)s/$subpath/
+serve_from_sub_path = true
+```
 
-We now need to setup the database used in InfluxDB:
-
+And restart:
 ```sh
-influx -execute "create database dsc"
+sudo systemctl restart grafana-server.service
+```
+
+# InfluxDB setup
+
+We now need to do the initial setup of InfluxDB and then create mapping for InfluxQL along with a read-only token for Grafana.
+
+First we do the setup, remember to change the `$password`:
+```sh
+influx setup -u dsc -p $password -o dsc -b dsc -f
+```
+
+Now we create the mapping:
+```sh
+influx v1 dbrp create --db dsc --rp autogen --bucket-id `influx bucket list -n dsc --hide-headers|cut -f 1`
+```
+
+And then the read-only token, note it down for use in next section:
+```sh
+influx auth create --org dsc --read-bucket `influx bucket list -n dsc --hide-headers|cut -f 1`
 ```
 
 # Grafana Data Source
