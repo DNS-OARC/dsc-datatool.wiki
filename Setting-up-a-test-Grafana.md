@@ -2,6 +2,8 @@
 
 - installation instructions DONE
 - InfluxDB setup DONE
+- Grafana setup DONE
+- Grafana Data Source DONE
 - ... rest ongoing
 
 ***
@@ -106,14 +108,25 @@ influx auth create --org dsc --read-bucket `influx bucket list -n dsc --hide-hea
 
 # Grafana Data Source
 
-Log in to Grafana at `http://$IP:3000/`, the default administrator and password is `admin/admin`.
+Now lets create an InfluxDB Data Source, in Grafana as admin select configuration, data sources, "Add data source" and select InfluxDB.
 
-Now create a InfluxDB Data Source keeping all default setting except these:
-- URL: `http://localhost:8086`
+In HTTP setting you need to specify the URL to InfluxDB (yes, even if the gray says the same):
+- URL: `http://localhost:8086`/
+
+Then "Add header" under Custom HTTP Headers, replace `$token` with the token from the previous step - make sure to include `Token `.
+- Header: `Authorization`
+- Value: `Token $token`
+
+Next we configure the InfluxDB Details:
 - Database: `dsc`
-- Min time interval: `>60s`
+- HTTP Method: `POST`
+- Min time interval: `1m`
 
-`Save & Test` and check that it is working.
+This minimum time interval setting needs to be the same as the DSC interval for writing data.
+
+`Save & test` to check that it is working.
+
+**!!NOTE!!** Grafana checks if the connection is working by getting a list of measurements but there is likely nothing in the database yet so it will always show `error connecting influxDB influxQL`. You can verify connection by looking in the syslog as InfluxDB will by default log commands - so if you see `SHOW MEASUREMENTS ON dsc` with no apparent errors after then all is working.
 
 # Grafana Dashboard
 
