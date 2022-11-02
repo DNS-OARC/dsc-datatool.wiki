@@ -151,15 +151,15 @@ wget https://github.com/DNS-OARC/dsc-datatool/raw/develop/contrib/iana-dns-param
 python3 iana-dns-params-toyaml.py > $HOME/labler.yaml
 ```
 
+**NOTE:** You should make a routine for updating this YAML file from time to time, it does happen (not often) that new QTYPE/RCODEs gets added.
+
 # MaxMind Database Setup
 
 To use the `client_subnet_country` generator it will need the databases from MaxMind. These databases are no longer distributed because of privacy regulations but are still available for free, see https://dev.maxmind.com/geoip/geoip2/geolite2/.
 
-Once you have your access and `geoip.cfg` use `geoipupdate` to fetch the databases, see https://github.com/maxmind/geoipupdate .
+Once you have your access and `geoip.cfg` use `geoipupdate` to fetch the databases, see https://github.com/maxmind/geoipupdate for it's installation instructions.
 
 ```sh
-wget https://launchpad.net/~maxmind/+archive/ubuntu/ppa/+files/geoipupdate_4.3.0-0+maxmind1~xenial_amd64.deb
-sudo dpkg -i geoipupdate_4.3.0-0+maxmind1~xenial_amd64.deb
 sudo geoipupdate -f geoip.cfg
 ```
 
@@ -186,10 +186,15 @@ dsc-datatool \
   --transform ";NetRemap;client_subnet,client_subnet2,client_addr_vs_rcode,ipv6_rsn_abusers;net=8" \
   --generator client_subnet_country \
   --generator ";client_subnet_authority;fetch=yes" \
-  --xml "$XML" &&
-influx -import -path=influx.txt
+  --xml "$XML" | influx write -b dsc -o dsc --format=lp
 ```
+
+**!!NOTE!!** Using `fetch=yes` for `client_subnet_authority` executes a couple of HTTP GETs on every run! If you use this frequently then it's recommended that you download the files to local storage regularly and point to them instead. See `man dsc-datatool-generator client_subnet_authority`.
 
 # View the Dashboard
 
 You should now have data in your dashboard at `http://$IP:3000/`.
+
+# Questions?
+
+If you have any questions about any of this then you can find me on OARC's Mattermost in [OARC Software](https://chat.dns-oarc.net/community/channels/oarc-software) channel. Just `@jelu <question>` me :)
