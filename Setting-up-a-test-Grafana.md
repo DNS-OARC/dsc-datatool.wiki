@@ -68,7 +68,7 @@ sudo systemctl start influxdb grafana-server
 
 Once Grafana has started up it's good if you log-in and change the default admin/admin password. Grafana will default listen to `http://$IP:3000/`.
 
-## Proxy setup
+## Proxy setup (optional)
 
 If you want to run Grafana behind a proxy you need to configure the public URL:
 
@@ -128,11 +128,11 @@ This minimum time interval setting needs to be the same as the DSC interval for 
 
 **!!NOTE!!** Grafana checks if the connection is working by getting a list of measurements but there is likely nothing in the database yet so it will always show `error connecting influxDB influxQL`. You can verify connection by looking in the syslog as InfluxDB will by default log commands - so if you see `SHOW MEASUREMENTS ON dsc` with no apparent errors after then all is working.
 
-# Grafana Dashboard
+# Example Grafana Dashboards
 
-As a starting dashboard you can use any or all that is in the `contrib/test-site`, to import it into Grafana do the following:
+There are a few example Grafana dashboards that you can import:
 - Download the dashboard JSON files [here](https://github.com/DNS-OARC/dsc-datatool/tree/develop/contrib/test-site)
-- Press `+` on the left panel and select `Import`
+- Under menu `Dashboards`, select `+ Import`
 - Use `Upload JSON file` to add the JSON file(s) and import it
 - Repeat from step 2 until all JSON files have been uploaded
 
@@ -192,6 +192,4 @@ influx -import -path=influx.txt
 
 # View the Dashboard
 
-You should now have data in your dashboard at `http://$IP:3000/dashboard/db/dsc`.
-
-Enjoy!
+You should now have data in your dashboard at `http://$IP:3000/`.
