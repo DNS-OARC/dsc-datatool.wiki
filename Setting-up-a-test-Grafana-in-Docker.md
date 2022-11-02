@@ -1,3 +1,7 @@
+This wiki was submitted by a user and is currently out of date, if anyone want to update it let me know! /@jelu
+
+***
+
 When it is too much hassle to run the InfluxDB/Grafana on a local machine, one can opt for a Docker deployment. I've found that wasn't too hard to do. The following is done on a CentOS8 host with docker-ce and docker-compose installed. Instructions to install them on CentOS8 is found in the internet.
 
 For the InfluxDB/Grafana I have followed the instructions from [Alexey Nizhegolenko](https://towardsdatascience.com/get-system-metrics-for-5-min-with-docker-telegraf-influxdb-and-grafana-97cfd957f0ac). 
