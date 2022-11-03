@@ -126,7 +126,7 @@ This minimum time interval setting needs to be the same as the DSC interval for 
 # Example Grafana Dashboards
 
 There are a few example Grafana dashboards that you can import:
-- Download the dashboard JSON files [here](https://github.com/DNS-OARC/dsc-datatool/tree/develop/contrib/test-site)
+- Download the dashboard JSON files [here](https://github.com/DNS-OARC/dsc-datatool-grafana/tree/main/setting-up-a-test-grafana)
 - Under menu `Dashboards`, select `+ Import`
 - Use `Upload JSON file` to add the JSON file(s) and import it
 - Repeat from step 2 until all JSON files have been uploaded
