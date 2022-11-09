@@ -171,7 +171,7 @@ Following environment variables are used in the shell code below:
 dsc-datatool \
   --server "$SERVER" \
   --node "$NODE" \
-  --output ";InfluxDB;file=influx.txt;dml=1;database=dsc" \
+  --output ";InfluxDB;dml=1;database=dsc" \
   --transform ";Labler;*;yaml=$HOME/labler.yaml" \
   --transform ";ReRanger;rcode_vs_replylen;range=/64;pad_to=5" \
   --transform ";ReRanger;qtype_vs_qnamelen;range=/16;pad_to=3" \
