@@ -2,6 +2,7 @@
 
 - all instructions on this page is DONE
 - test site example dashboards exported from Grafana v9.2.3
+- Nov 9, fixed `dsc-datatool` example run - influx data was written to file rather then stdout
 
 ***
 
