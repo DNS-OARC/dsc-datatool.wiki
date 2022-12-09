@@ -1,3 +1,7 @@
+**This wiki is out-of-date as it's now part of DSC example dashboards 2.0**
+
+***
+
 Quick example showing data from the response_time indexer.
 
 ![](https://gist.github.com/jelu/5d5f0587006002278585e0185c3c3397/raw/e674eed7a15611012fdf01855edc61f81cae5067/Screenshot%2520from%25202021-11-26%252009-56-25.png)
