@@ -1,3 +1,7 @@
+**This wiki is out-of-date as it's now part of DSC example dashboards 2.0**
+
+***
+
 There is now a Geomap Panel (beta) in Grafana and it can be used together with the `client_subnet` dataset in DSC and the `client_subnet_country` generator in dsc-datatool to show where queries comes from, and here is how you can set it up.
 
 ![Example](https://gist.githubusercontent.com/jelu/e8337000154297e04b757b925522aef3/raw/89dd58c8f2d56ca156595bd650bdd1b411035c5e/Image%2520Pasted%2520at%25202021-10-18%252009-05.png)
