@@ -185,7 +185,7 @@ dsc-datatool \
   --xml "$XML" | influx write -b dsc -o dsc --format=lp
 ```
 
-**!!NOTE!!** Using `fetch=yes` for `client_subnet_authority` executes a couple of HTTP GETs on every run! If you use this frequently then it's recommended that you download the files to local storage regularly and point to them instead. See `man dsc-datatool-generator-client_subnet_authority`.
+**!!NOTE!!** Using `fetch=yes` for `client_subnet_authority` executes a couple of HTTP GETs on every run! If you use this frequently then it's recommended that you download the files to local storage regularly and point to them instead. See `man dsc-datatool-generator client_subnet_authority`.
 
 # View the Dashboard
 
